@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="description" content="Answer 10 uncomfortable situations and find out if you're normal… or the problem. Viral social judgment game." />
+  <title>Where Do You Draw The Line?</title>
+
+  <!-- X / Twitter Card — rich preview when shared on X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Where Do You Draw The Line?" />
+  <meta name="twitter:description" content="Answer 10 uncomfortable situations and find out if you're normal… or the problem." />
+  <meta name="twitter:image" content="" id="meta-twitter-image" />
+
+  <!-- Open Graph (used by X and other apps) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Where Do You Draw The Line?" />
+  <meta property="og:description" content="Answer 10 uncomfortable situations and find out if you're normal… or the problem." />
+  <meta property="og:site_name" content="Where Do You Draw The Line?" />
+  <meta property="og:image" content="" id="meta-og-image" />
+  <style>
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0a0a0c;
+      --bg-elevated: #121216;
+      --bg-card: #16161c;
+      --bg-card-hover: #1c1c24;
+      --border: rgba(255, 255, 255, 0.07);
+      --border-strong: rgba(255, 255, 255, 0.12);
+      --text: #f4f2ef;
+      --text-muted: #9a9690;
+      --text-dim: #6b6762;
+      --amber: #f5a524;
+      --amber-soft: rgba(245, 165, 36, 0.15);
+      --coral: #ff6b5b;
+      --coral-soft: rgba(255, 107, 91, 0.14);
+      --pink: #ff4d8d;
+      --pink-soft: rgba(255, 77, 141, 0.14);
+      --success: #3dd68c;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --radius-lg: 24px;
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+    }
+
+    html {
+      height: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient background glow */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 77, 141, 0.12), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 50%, rgba(245, 165, 36, 0.06), transparent 50%),
+        radial-gradient(ellipse 50% 40% at 0% 80%, rgba(255, 107, 91, 0.06), transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #app {
+      position: relative;
+      z-index: 1;
+      min-height: 100dvh;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: calc(16px + var(--safe-top)) 20px calc(24px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ========== SCREENS ========== */
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      animation: fadeIn 0.45s ease both;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 77, 141, 0.35); }
+      50% { box-shadow: 0 0 24px 4px rgba(255, 77, 141, 0.2); }
+    }
+
+    @keyframes barFill {
+      from { width: 0; }
+    }
+
+    @keyframes checkPop {
+      0% { transform: scale(0); }
+      60% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    /* ========== START SCREEN ========== */
+    #start-screen {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 0;
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+
+    .logo-mark {
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, var(--pink), var(--coral), var(--amber));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      box-shadow: 0 12px 40px rgba(255, 77, 141, 0.3);
+      animation: pulseGlow 3s ease-in-out infinite;
+      position: relative;
+    }
+
+    .logo-mark::after {
+      content: "";
+      width: 28px;
+      height: 3px;
+      background: #fff;
+      border-radius: 2px;
+      box-shadow: 0 8px 0 #fff, 0 -8px 0 rgba(255,255,255,0.5);
+    }
+
+    .title {
+      font-size: clamp(1.75rem, 7vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #fff 0%, #f4f2ef 40%, #ffb8d0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 320px;
+      margin: 0 auto 36px;
+      line-height: 1.55;
+      font-weight: 400;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1.05rem;
+      border-radius: 999px;
+      padding: 16px 40px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink) 0%, var(--coral) 55%, var(--amber) 120%);
+      color: #fff;
+      box-shadow: 0 8px 28px rgba(255, 77, 141, 0.35);
+      min-width: 200px;
+    }
+
+    .btn-x {
+      background: #fff;
+      color: #0a0a0c;
+      box-shadow: 0 8px 28px rgba(255, 255, 255, 0.12);
+      min-width: 200px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-x:hover {
+      background: #f0f0f0;
+      transform: translateY(-1px);
+    }
+
+    .btn-x svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 12px 36px rgba(255, 77, 141, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.96) translateY(0);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      min-width: 200px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 14px 28px;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .start-note {
+      margin-top: 28px;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      letter-spacing: 0.01em;
+    }
+
+    .start-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 48px;
+      opacity: 0.7;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* ========== GAME SCREEN ========== */
+    #game-screen {
+      gap: 16px;
+    }
+
+    .game-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .round-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .round-label span {
+      color: var(--amber);
+    }
+
+    .category-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--amber);
+      background: var(--amber-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 165, 36, 0.2);
+    }
+
+    .progress-track {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--pink), var(--coral), var(--amber));
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 12px rgba(255, 107, 91, 0.5);
+    }
+
+    /* Dilemma card */
+    .dilemma-card {
+      background: linear-gradient(165deg, #1a1a22 0%, #14141a 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      animation: scaleIn 0.4s cubic-bezier(0.34, 1.2, 0.64, 1) both;
+      flex-shrink: 0;
+    }
+
+    .dilemma-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--pink), var(--amber), transparent);
+      opacity: 0.8;
+    }
+
+    .dilemma-card.swap {
+      animation: cardSwap 0.4s cubic-bezier(0.34, 1.2, 0.64, 1) both;
+    }
+
+    @keyframes cardSwap {
+      0% { opacity: 0; transform: translateX(24px) scale(0.97); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    .dilemma-text {
+      font-size: clamp(1.05rem, 4.2vw, 1.2rem);
+      font-weight: 500;
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    /* Answer buttons */
+    .answers {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .answer-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease, opacity 0.2s ease;
+      -webkit-user-select: none;
+      user-select: none;
+      min-height: 56px;
+    }
+
+    .answer-btn:hover:not(:disabled) {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.16);
+      transform: translateX(2px);
+    }
+
+    .answer-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .answer-btn:disabled {
+      cursor: default;
+    }
+
+    .answer-btn.dimmed {
+      opacity: 0.38;
+    }
+
+    .answer-btn.selected {
+      opacity: 1 !important;
+      border-color: var(--pink);
+      background: linear-gradient(135deg, rgba(255, 77, 141, 0.16), rgba(255, 107, 91, 0.08));
+      box-shadow: 0 0 0 1px rgba(255, 77, 141, 0.25), 0 8px 24px rgba(255, 77, 141, 0.12);
+    }
+
+    .answer-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .answer-btn.selected .answer-num {
+      background: linear-gradient(135deg, var(--pink), var(--coral));
+      color: #fff;
+      animation: checkPop 0.35s ease both;
+    }
+
+    .answer-label {
+      flex: 1;
+      line-height: 1.3;
+    }
+
+    /* Result panel after answer */
+    .result-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      background: linear-gradient(160deg, rgba(255, 77, 141, 0.1), rgba(245, 165, 36, 0.05));
+      border: 1px solid rgba(255, 77, 141, 0.2);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+      animation: slideUp 0.4s cubic-bezier(0.34, 1.2, 0.64, 1) both;
+      margin-top: 4px;
+    }
+
+    .result-panel.visible {
+      display: flex;
+    }
+
+    .result-stat {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+
+    .result-stat .pct {
+      color: var(--amber);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-reaction {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      font-style: italic;
+    }
+
+    .result-panel .btn {
+      margin-top: 4px;
+      width: 100%;
+    }
+
+    /* ========== END SCREEN ========== */
+    #end-screen {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 0;
+      padding-top: 24px;
+      padding-bottom: 24px;
+    }
+
+    .end-badge {
+      width: 88px;
+      height: 88px;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      margin: 0 auto 20px;
+      animation: scaleIn 0.55s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border-strong);
+    }
+
+    .end-badge.peacekeeper { background: linear-gradient(145deg, #1a3a2e, #0f241c); }
+    .end-badge.forgiver { background: linear-gradient(145deg, #1a2e3a, #0f1c24); }
+    .end-badge.judging { background: linear-gradient(145deg, #2e2a1a, #24200f); }
+    .end-badge.hardline { background: linear-gradient(145deg, #3a1e1a, #24100f); }
+    .end-badge.zero { background: linear-gradient(145deg, #3a1a28, #240f18); }
+
+    .end-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      animation: fadeIn 0.5s 0.1s ease both;
+    }
+
+    .end-title {
+      font-size: clamp(1.6rem, 6.5vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #fff, var(--amber));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeIn 0.5s 0.15s ease both;
+    }
+
+    .end-score {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      animation: fadeIn 0.5s 0.2s ease both;
+    }
+
+    .end-score strong {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .end-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 340px;
+      margin: 0 auto 20px;
+      line-height: 1.55;
+      animation: fadeIn 0.5s 0.25s ease both;
+    }
+
+    .end-stat-card {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 28px;
+      animation: slideUp 0.5s 0.3s ease both;
+    }
+
+    .end-stat-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .end-stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--amber);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .end-stat-sub {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .end-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 320px;
+      animation: fadeIn 0.5s 0.4s ease both;
+    }
+
+    .share-toast {
+      position: fixed;
+      bottom: calc(32px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e1e26;
+      border: 1px solid var(--success);
+      color: var(--success);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 12px 24px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .share-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Desktop polish */
+    @media (min-width: 520px) {
+      #app {
+        padding-top: 40px;
+        padding-bottom: 40px;
+      }
+
+      .dilemma-card {
+        padding: 32px 28px;
+      }
+
+      .answer-btn {
+        padding: 16px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- ========== START ========== -->
+    <section id="start-screen" class="screen active" aria-label="Start">
+      <div class="logo-mark" aria-hidden="true"></div>
+      <h1 class="title">Where Do You Draw The Line?</h1>
+      <p class="subtitle">Answer 10 uncomfortable situations and find out if you’re normal… or the problem.</p>
+      <button type="button" class="btn btn-primary" id="start-btn">Start</button>
+      <p class="start-note">No right answers. Just uncomfortable ones.</p>
+      <div class="start-tags" aria-hidden="true">
+        <span class="tag">Dating</span>
+        <span class="tag">Family</span>
+        <span class="tag">Money</span>
+        <span class="tag">Friendship</span>
+      </div>
+    </section>
+
+    <!-- ========== GAME ========== -->
+    <section id="game-screen" class="screen" aria-label="Game">
+      <header class="game-header">
+        <div class="progress-row">
+          <p class="round-label">Round <span id="round-num">1</span> / 10</p>
+          <span class="category-pill" id="category-pill">Dating</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </header>
+
+      <article class="dilemma-card" id="dilemma-card">
+        <p class="dilemma-text" id="dilemma-text"></p>
+      </article>
+
+      <div class="answers" id="answers" role="group" aria-label="Your judgment">
+        <!-- filled by JS -->
+      </div>
+
+      <div class="result-panel" id="result-panel" aria-live="polite">
+        <p class="result-stat" id="result-stat"></p>
+        <p class="result-reaction" id="result-reaction"></p>
+        <button type="button" class="btn btn-primary" id="next-btn">Next</button>
+      </div>
+    </section>
+
+    <!-- ========== END ========== -->
+    <section id="end-screen" class="screen" aria-label="Results">
+      <div class="end-badge" id="end-badge" aria-hidden="true">⚖️</div>
+      <p class="end-kicker">Your result</p>
+      <h2 class="end-title" id="end-title">The Peacekeeper</h2>
+      <p class="end-score">Score: <strong id="end-score">0</strong> / 50</p>
+      <p class="end-desc" id="end-desc"></p>
+      <div class="end-stat-card">
+        <p class="end-stat-label">Strictness ranking</p>
+        <p class="end-stat-value">Stricter than <span id="end-pct">0</span>%</p>
+        <p class="end-stat-sub">Based on how you judged across all 10 rounds</p>
+      </div>
+      <div class="end-actions">
+        <button type="button" class="btn btn-x" id="share-x-btn" aria-label="Post result to X">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg>
+          Post to X
+        </button>
+        <button type="button" class="btn btn-primary" id="share-btn">Copy result</button>
+        <button type="button" class="btn btn-secondary" id="replay-btn">Play again</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="share-toast" id="share-toast" role="status">Copied!</div>
+
+  <script>
+    /* ========================================================================
+       WHERE DO YOU DRAW THE LINE? — Game Data & Logic
+       ========================================================================
+       To add more dilemmas later: append objects to the `dilemmas` array below.
+       Each dilemma needs: id, category, difficulty (1–7), text,
+       crowdPercentages (5 numbers), reactionText (5 strings).
+       ======================================================================== */
+
+    const ANSWER_LABELS = [
+      "Totally fine",
+      "Uncomfortable, but I’d let it go",
+      "Wrong, but not unforgivable",
+      "Very wrong",
+      "I’d cut them off"
+    ];
+
+    const PERSONALITIES = [
+      {
+        min: 10, max: 17,
+        name: "The Peacekeeper",
+        emoji: "🕊️",
+        className: "peacekeeper",
+        description: "You almost never escalate. You’ll absorb the hit to keep the peace — even when friends would say you shouldn’t. Warm, flexible… maybe a little too easy to walk over."
+      },
+      {
+        min: 18, max: 25,
+        name: "The Forgiver",
+        emoji: "💛",
+        className: "forgiver",
+        description: "You give people the benefit of the doubt. You feel the sting, but you’ll usually let it slide. Loyal and soft-hearted — until someone finally goes too far."
+      },
+      {
+        min: 26, max: 33,
+        name: "Quietly Judging",
+        emoji: "👀",
+        className: "judging",
+        description: "You notice everything. You might not explode in the group chat, but you’ve already decided who’s wrong. Reasonable on the surface. Ruthless in private."
+      },
+      {
+        min: 34, max: 41,
+        name: "Hard Line",
+        emoji: "🔥",
+        className: "hardline",
+        description: "You have standards and you enforce them. Betrayal, freeloading, disrespect — you don’t do second chances lightly. People know exactly where they stand with you."
+      },
+      {
+        min: 42, max: 50,
+        name: "Zero Tolerance",
+        emoji: "⚡",
+        className: "zero",
+        description: "Your circle is small for a reason. Cross the line and you’re gone. Unapologetically strict — and unbothered by who finds it extreme."
+      }
+    ];
+
+    /**
+     * DILEMMAS — 35 original fictional situations
+     * crowdPercentages: cumulative % of players at or below each strictness level (MVP fake data).
+     * Index 0 = Totally fine … Index 4 = I’d cut them off
+     * “stricter than X%” = crowdPercentages[chosenIndex - 1] (or 0 if index 0)
+     */
+    const dilemmas = [
+      {
+        id: 1,
+        category: "Money",
+        difficulty: 1,
+        text: "Your friend invites you to dinner for their birthday. You order one cheap meal. They order cocktails, steak, dessert, and then say, “Let’s just split it evenly.”",
+        crowdPercentages: [12, 38, 68, 88, 100],
+        reactionText: [
+          "You’re the chill one at the table. Or the one getting scammed.",
+          "Awkward, but not a friendship-ender. You still noticed.",
+          "Fairness matters to you — and birthday doesn’t erase the bill.",
+          "You’re not subsidizing their appetizers. Full stop.",
+          "That’s a “you order for you” rule forever now."
+        ]
+      },
+      {
+        id: 2,
+        category: "Dating",
+        difficulty: 1,
+        text: "Your partner never posts you online because they “like privacy,” but they post friends, coworkers, gym photos, holidays, and random nights out.",
+        crowdPercentages: [8, 28, 55, 82, 100],
+        reactionText: [
+          "Privacy is privacy — even if it stings a little.",
+          "You feel the double standard, but you’re not starting a war.",
+          "Something doesn’t add up, and you know it.",
+          "Hidden partners usually have hidden reasons.",
+          "If they won’t claim you publicly, you won’t claim them privately."
+        ]
+      },
+      {
+        id: 3,
+        category: "Roommates",
+        difficulty: 1,
+        text: "Your roommate’s partner sleeps over five nights a week, showers there, eats there, and has started keeping clothes in the apartment, but pays nothing.",
+        crowdPercentages: [5, 22, 48, 78, 100],
+        reactionText: [
+          "Love is free. Apparently utilities are too.",
+          "Annoying, but you’ll bring it up gently… eventually.",
+          "That’s a third roommate. Third roommates pay rent.",
+          "You’re not running a free hotel. Time to talk numbers.",
+          "Either they chip in or the spare key gets retired."
+        ]
+      },
+      {
+        id: 4,
+        category: "Friendship",
+        difficulty: 1,
+        text: "Your friend asks you to help them move house. You spend your whole Saturday helping. Two weeks later, you need help with something smaller and they say they’re “too drained.”",
+        crowdPercentages: [10, 35, 62, 85, 100],
+        reactionText: [
+          "Life happens. You won’t keep score.",
+          "Noted. The mental spreadsheet just opened.",
+          "One-way friendships don’t age well.",
+          "You showed up. They ghosted. That changes the dynamic.",
+          "Next move? They can hire movers."
+        ]
+      },
+      {
+        id: 5,
+        category: "Social Media",
+        difficulty: 1,
+        text: "A friend posts an ugly photo of you after you privately asked them not to. When you complain, they say, “You care too much what people think.”",
+        crowdPercentages: [6, 24, 52, 80, 100],
+        reactionText: [
+          "Maybe you do care. You’re letting it go.",
+          "Rude, but not worth losing the friendship over.",
+          "Consent applies to photos too. That wasn’t a joke.",
+          "They crossed a boundary, then mocked it. Bold.",
+          "Unfollow, untag, unfriend. In that order."
+        ]
+      },
+      {
+        id: 6,
+        category: "Family",
+        difficulty: 2,
+        text: "Your sibling borrows money for rent, swears they’re desperate, then posts vacation photos two weeks later.",
+        crowdPercentages: [4, 18, 45, 75, 100],
+        reactionText: [
+          "Family money is complicated. You’re not making a scene.",
+          "You’ll ask once, calmly, and wait for the truth.",
+          "Desperate and dunes don’t usually mix.",
+          "Rent money that became a beach trip is a hard no.",
+          "That’s not a loan. That was a donation they didn’t earn."
+        ]
+      },
+      {
+        id: 7,
+        category: "Friendship",
+        difficulty: 2,
+        text: "Your best friend becomes close with someone who openly humiliated you, and says, “I don’t want to be involved in drama.”",
+        crowdPercentages: [7, 25, 50, 78, 100],
+        reactionText: [
+          "People can be friends with anyone. You’ll survive.",
+          "It hurts, but you won’t demand loyalty tests.",
+          "Staying “neutral” after your humiliation isn’t neutral.",
+          "Choosing them over your pain says plenty.",
+          "Best friend title: revoked."
+        ]
+      },
+      {
+        id: 8,
+        category: "Dating",
+        difficulty: 2,
+        text: "Your partner says their ex is “basically family” and wants them invited to birthdays, holidays, and eventually your wedding.",
+        crowdPercentages: [9, 30, 55, 82, 100],
+        reactionText: [
+          "If they’re mature about it, fine. You’re secure.",
+          "Weird vibes, but maybe you’ll try once.",
+          "Ex-at-the-wedding energy is a hard sell.",
+          "Family or not — some seats aren’t for exes.",
+          "Absolutely not. Choose: me or the reunion tour."
+        ]
+      },
+      {
+        id: 9,
+        category: "Friendship",
+        difficulty: 2,
+        text: "You find out your close friend got engaged from Instagram. When you ask why they didn’t tell you, they say, “I didn’t think it was that deep.”",
+        crowdPercentages: [11, 32, 58, 84, 100],
+        reactionText: [
+          "Social media is messy. You’re not overthinking it.",
+          "A little sting, nothing more.",
+          "Close friends usually get a heads-up. That mattered.",
+          "“Not that deep” is how you learn you weren’t that close.",
+          "If your milestones don’t rate a text, neither do theirs."
+        ]
+      },
+      {
+        id: 10,
+        category: "Workplace",
+        difficulty: 2,
+        text: "Your boss praises your work privately, then criticizes you publicly in a meeting to look tough in front of senior management.",
+        crowdPercentages: [5, 20, 48, 80, 100],
+        reactionText: [
+          "Office politics. You’ll keep your head down.",
+          "Unprofessional, but you’ve seen worse.",
+          "Using you as a prop is a character reveal.",
+          "Public sacrifice for their image? That’s a betrayal.",
+          "You’re updating your résumé tonight."
+        ]
+      },
+      {
+        id: 11,
+        category: "Dating",
+        difficulty: 3,
+        text: "Your partner has a private folder of old photos with their ex. They say they forgot it existed, but refuse to delete it because “memories are memories.”",
+        crowdPercentages: [10, 28, 52, 78, 100],
+        reactionText: [
+          "People have pasts. You’re not threatened.",
+          "Odd that they “forgot,” but you’ll drop it.",
+          "Keeping the shrine is a choice. So is minding it.",
+          "If it’s just memories, deleting shouldn’t hurt.",
+          "Delete the folder or delete the relationship."
+        ]
+      },
+      {
+        id: 12,
+        category: "Money",
+        difficulty: 3,
+        text: "A friend owes you money and keeps saying they forgot, but keeps posting new clothes, expensive dinners, and weekend trips.",
+        crowdPercentages: [3, 15, 40, 72, 100],
+        reactionText: [
+          "You’ll wait. Friendship over receipts.",
+          "A gentle reminder is enough for now.",
+          "Broke for you, flush for brunch. Noted.",
+          "Pay me or stop the lifestyle flex. Pick one.",
+          "Friendship paused until the transfer hits."
+        ]
+      },
+      {
+        id: 13,
+        category: "Family",
+        difficulty: 3,
+        text: "Your family expects you to forgive someone because “it happened years ago,” even though that person has never apologized.",
+        crowdPercentages: [8, 26, 50, 76, 100],
+        reactionText: [
+          "Time heals. You’re not holding the grudge forever.",
+          "You’ll be civil. Warmth is optional.",
+          "Forgiveness without apology is a gift, not a duty.",
+          "Years don’t erase harm. Silence doesn’t either.",
+          "No apology, no access. Family meetings included."
+        ]
+      },
+      {
+        id: 14,
+        category: "Dating",
+        difficulty: 3,
+        text: "Your partner likes every photo their attractive coworker posts, including selfies, then says you’re insecure for noticing.",
+        crowdPercentages: [7, 24, 50, 80, 100],
+        reactionText: [
+          "Likes aren’t cheating. You’re over it.",
+          "It’s a bit much, but not a crisis.",
+          "The double standard of “you’re insecure” is classic.",
+          "Respect looks like less public thirst.",
+          "If they want the coworker’s ego fed, they can date them."
+        ]
+      },
+      {
+        id: 15,
+        category: "Wedding",
+        difficulty: 3,
+        text: "Someone invites you to a destination wedding that would cost you thousands, then acts hurt when you say you cannot afford to attend.",
+        crowdPercentages: [12, 35, 60, 85, 100],
+        reactionText: [
+          "Their big day. You get why they’re disappointed.",
+          "Guilt-tripping is tacky, but you’ll send a gift.",
+          "Your bank account isn’t part of the guest list.",
+          "Hurt feelings don’t print plane tickets.",
+          "If they need your debt for their aesthetic, skip."
+        ]
+      },
+      {
+        id: 16,
+        category: "Relationship",
+        difficulty: 4,
+        text: "You supported your partner financially while they were broke. Once they start earning well, they say bills should now be split exactly 50/50 because “everyone should carry their own weight.”",
+        crowdPercentages: [6, 20, 45, 75, 100],
+        reactionText: [
+          "Fair is fair going forward. Past is past.",
+          "Stings after all you did, but you’ll negotiate.",
+          "Amnesia about who carried them is wild.",
+          "Partnership isn’t a reset button when it’s convenient.",
+          "They kept the career. You keep your wallet closed."
+        ]
+      },
+      {
+        id: 17,
+        category: "Family",
+        difficulty: 4,
+        text: "Your parent secretly gives your sibling a large amount of money, then tells you not to be upset because “family is not a competition.”",
+        crowdPercentages: [9, 28, 52, 78, 100],
+        reactionText: [
+          "Parents can give what they want. You’ll move on.",
+          "Secret gifts always leave a bruise though.",
+          "Not a competition — until the scoreboard is secret.",
+          "Transparency would’ve been respect. This wasn’t.",
+          "Keep the favorite. You’re rewriting the will in your head."
+        ]
+      },
+      {
+        id: 18,
+        category: "Dating",
+        difficulty: 4,
+        text: "Your partner tells you they are not ready for marriage. Six months after you break up, they get engaged to someone else.",
+        crowdPercentages: [4, 14, 38, 70, 100],
+        reactionText: [
+          "Timing is weird. People change. You’ll heal.",
+          "It hurts more than you’ll admit at brunch.",
+          "Not ready for you. Ready for them. Message received.",
+          "That wasn’t cold feet. That was a soft no to you.",
+          "Block, delete, become a myth. Zero contact."
+        ]
+      },
+      {
+        id: 19,
+        category: "Friendship",
+        difficulty: 4,
+        text: "A close friend knows your partner cheated but says nothing because they “didn’t want to break your heart.”",
+        crowdPercentages: [5, 18, 42, 74, 100],
+        reactionText: [
+          "Hard position. You understand the freeze.",
+          "Complicated loyalty. You’re processing it.",
+          "Protecting your feelings cost you the truth.",
+          "Silence made them a co-author of the lie.",
+          "Friends who watch you get played aren’t friends."
+        ]
+      },
+      {
+        id: 20,
+        category: "Family",
+        difficulty: 4,
+        text: "Your sibling expects you to care for your elderly parent because you don’t have children, while they say their own family is already too much responsibility.",
+        crowdPercentages: [4, 16, 40, 72, 100],
+        reactionText: [
+          "You’ll help more — you do have more flexibility.",
+          "Unfair framing, but family duty is real.",
+          "No kids doesn’t mean free full-time caregiver.",
+          "Their kids don’t cancel their share of the parent.",
+          "Equal siblings, equal duty. Or equal distance."
+        ]
+      },
+      {
+        id: 21,
+        category: "Marriage",
+        difficulty: 5,
+        text: "Your partner wants a prenup after you spent years supporting them emotionally and financially while they built their career.",
+        crowdPercentages: [15, 35, 58, 82, 100],
+        reactionText: [
+          "Prenups can be practical. You’re open to it.",
+          "Timing feels cold, but maybe you’ll discuss terms.",
+          "Protecting the career you funded hits different.",
+          "After you built the foundation, they want a wall.",
+          "No recognition of your years? Then no wedding."
+        ]
+      },
+      {
+        id: 22,
+        category: "Marriage",
+        difficulty: 5,
+        text: "Your spouse sends money to their parents every month while your own household is struggling, and says you are selfish for questioning it.",
+        crowdPercentages: [5, 18, 42, 75, 100],
+        reactionText: [
+          "Family obligations run deep. You’ll adjust.",
+          "Tough balance — house first, but gently.",
+          "Calling you selfish while the fridge is empty is rich.",
+          "Your household is the first family. Full stop.",
+          "If they choose their parents over the marriage, noted."
+        ]
+      },
+      {
+        id: 23,
+        category: "Family",
+        difficulty: 5,
+        text: "Your adult child earns good money but still expects you to pay for every family meal because “you’re the parent.”",
+        crowdPercentages: [6, 22, 48, 78, 100],
+        reactionText: [
+          "You’ll keep treating. It’s a parent thing.",
+          "Occasionally fine. Every time? Getting old.",
+          "Adulthood includes the check sometimes.",
+          "Income without contribution is freeloading with better branding.",
+          "Split the bill or dine alone. Grown-up rules."
+        ]
+      },
+      {
+        id: 24,
+        category: "Friendship",
+        difficulty: 5,
+        text: "Your friend confesses they cheated on their partner and asks you to cover for them because “real friends don’t judge.”",
+        crowdPercentages: [3, 12, 35, 68, 100],
+        reactionText: [
+          "You won’t explode. Their mess, their marriage.",
+          "You won’t advertise it, but you won’t lie either.",
+          "Covering for cheating isn’t loyalty. It’s complicity.",
+          "Real friends don’t draft you into the cover-up.",
+          "Tell the truth or lose you. Their choice."
+        ]
+      },
+      {
+        id: 25,
+        category: "Relationship",
+        difficulty: 5,
+        text: "Your partner says they want an open relationship after years of monogamy, but only after they already have someone specific in mind.",
+        crowdPercentages: [4, 12, 32, 65, 100],
+        reactionText: [
+          "If both people agree, structures can change.",
+          "The timing is suspicious, but you’d hear them out.",
+          "“Open” after a crush appears isn’t a philosophy. It’s a loophole.",
+          "They already checked out. The proposal just made it official.",
+          "Monogamy or the door. No retroactive rewrite."
+        ]
+      },
+      {
+        id: 26,
+        category: "Wedding",
+        difficulty: 6,
+        text: "Your fiancé wants their ex at the wedding because they “ended on good terms.” You say no. They say you are being controlling.",
+        crowdPercentages: [8, 22, 45, 75, 100],
+        reactionText: [
+          "Maybe you’re overreacting. Good terms are good.",
+          "Uncomfortable, but you’ll compromise somehow.",
+          "Your wedding, your comfort — that’s not control.",
+          "Calling boundaries “controlling” is a red flag parade.",
+          "Ex on the guest list means wedding on pause."
+        ]
+      },
+      {
+        id: 27,
+        category: "Friendship",
+        difficulty: 6,
+        text: "Your best friend starts dating your ex and says it should be fine because you were the one who ended the relationship.",
+        crowdPercentages: [3, 10, 30, 62, 100],
+        reactionText: [
+          "You ended it. Fair game, technically.",
+          "It hurts, but you’ll try to be mature.",
+          "Technicalities don’t erase the betrayal of proximity.",
+          "Best friends don’t recycle your romantic leftovers.",
+          "They can have each other. They’re both dead to you."
+        ]
+      },
+      {
+        id: 28,
+        category: "Family",
+        difficulty: 6,
+        text: "Your partner’s family treats you badly for years. When you finally stop visiting, your partner says you are destroying family unity.",
+        crowdPercentages: [4, 14, 38, 70, 100],
+        reactionText: [
+          "Family is messy. You’ll try again someday.",
+          "Distance for a while feels fair.",
+          "Unity that requires your humiliation isn’t unity.",
+          "They broke the welcome. You just stopped forcing it.",
+          "Partner backs them, not you? That’s the real problem."
+        ]
+      },
+      {
+        id: 29,
+        category: "Inheritance",
+        difficulty: 6,
+        text: "Your parent tells you they are leaving most of their inheritance to the sibling who “needs it more,” even though you were the one who helped them most.",
+        crowdPercentages: [10, 28, 52, 80, 100],
+        reactionText: [
+          "It’s their money. You’ll respect the choice.",
+          "Painful, but not worth a family war.",
+          "Need over care is a bitter formula.",
+          "You showed up. They rewarded the other story.",
+          "Help stops where appreciation never started."
+        ]
+      },
+      {
+        id: 30,
+        category: "Marriage",
+        difficulty: 6,
+        text: "Your spouse says they want to quit their job to “find themselves,” but still expects the same lifestyle while you pay for everything.",
+        crowdPercentages: [5, 16, 40, 72, 100],
+        reactionText: [
+          "Everyone deserves a reset. You’ll support it.",
+          "Support yes — unlimited lifestyle, harder sell.",
+          "Finding yourself doesn’t mean funding a fantasy alone.",
+          "Dreams need budgets. Especially shared ones.",
+          "Quit the job, quit the lifestyle. Or keep both working."
+        ]
+      },
+      {
+        id: 31,
+        category: "Dating",
+        difficulty: 7,
+        text: "Your partner admits they settled for you because you were “stable,” but says that should make you feel valued, not insulted.",
+        crowdPercentages: [2, 8, 25, 55, 100],
+        reactionText: [
+          "Stability is a love language. You’re oddly flattered.",
+          "Ouch — but honesty is something, at least.",
+          "Being Plan B with a smile is still Plan B.",
+          "Valued like a reliable appliance. Cool.",
+          "Nobody settles for you and keeps the relationship."
+        ]
+      },
+      {
+        id: 32,
+        category: "Family",
+        difficulty: 7,
+        text: "Your sibling has children and expects you to give up holidays, money, and free time because “you don’t have a real family to worry about.”",
+        crowdPercentages: [2, 8, 28, 60, 100],
+        reactionText: [
+          "Kids do change priorities. You’ll flex more.",
+          "The phrasing stings more than the ask.",
+          "Your life is real. Their kids don’t erase it.",
+          "“Real family” talk is how people get cut off.",
+          "No kids doesn’t mean free labor or second-class blood."
+        ]
+      },
+      {
+        id: 33,
+        category: "Friendship",
+        difficulty: 7,
+        text: "Your friend tells you they are secretly attracted to your partner, but says they told you because they respect you.",
+        crowdPercentages: [3, 10, 30, 62, 100],
+        reactionText: [
+          "Honesty over secrecy. Weirdly mature of them.",
+          "Uncomfortable confession. You’ll watch carefully.",
+          "Respect would’ve been silence and distance.",
+          "That’s not transparency. That’s a warning shot.",
+          "Attraction confessed = friendship expired."
+        ]
+      },
+      {
+        id: 34,
+        category: "Relationship",
+        difficulty: 7,
+        text: "Your partner says if you truly loved them, you would forgive one serious betrayal and stop bringing it up.",
+        crowdPercentages: [4, 12, 32, 65, 100],
+        reactionText: [
+          "Love includes forgiveness. You’ll try to move on.",
+          "Hard, but maybe the past needs a burial.",
+          "Love doesn’t mean erasing the injury on command.",
+          "Weaponizing “if you loved me” is emotional blackmail.",
+          "Betrayal plus ultimatum equals exit."
+        ]
+      },
+      {
+        id: 35,
+        category: "Wedding",
+        difficulty: 7,
+        text: "Your family asks you to invite a relative who hurt you badly to your wedding because “people will talk if they are missing.”",
+        crowdPercentages: [5, 15, 38, 70, 100],
+        reactionText: [
+          "Optics matter to some families. You’ll endure it.",
+          "One seat for peace. You’ll keep your distance.",
+          "Your wedding isn’t a PR event for the family brand.",
+          "People can talk. Your peace is non-negotiable.",
+          "Missing seat. Full spine. No debate."
+        ]
+      }
+      // ── Add more dilemmas below this comment ──
+      // {
+      //   id: 36,
+      //   category: "Category",
+      //   difficulty: 1–7,
+      //   text: "…",
+      //   crowdPercentages: [a, b, c, d, 100],
+      //   reactionText: ["…", "…", "…", "…", "…"]
+      // },
+    ];
+
+    /* ========== GAME STATE ========== */
+    const state = {
+      session: [],
+      index: 0,
+      scores: [],
+      stricterPercents: [],
+      answered: false
+    };
+
+    /* ========== DOM ========== */
+    const $ = (id) => document.getElementById(id);
+    const screens = {
+      start: $("start-screen"),
+      game: $("game-screen"),
+      end: $("end-screen")
+    };
+
+    const els = {
+      startBtn: $("start-btn"),
+      roundNum: $("round-num"),
+      categoryPill: $("category-pill"),
+      progressFill: $("progress-fill"),
+      dilemmaCard: $("dilemma-card"),
+      dilemmaText: $("dilemma-text"),
+      answers: $("answers"),
+      resultPanel: $("result-panel"),
+      resultStat: $("result-stat"),
+      resultReaction: $("result-reaction"),
+      nextBtn: $("next-btn"),
+      endBadge: $("end-badge"),
+      endTitle: $("end-title"),
+      endScore: $("end-score"),
+      endDesc: $("end-desc"),
+      endPct: $("end-pct"),
+      shareBtn: $("share-btn"),
+      shareXBtn: $("share-x-btn"),
+      replayBtn: $("replay-btn"),
+      shareToast: $("share-toast")
+    };
+
+    /** Canonical game URL (works on GitHub Pages / any host). Used for X share links. */
+    function getGameUrl() {
+      try {
+        const u = new URL(window.location.href);
+        u.hash = "";
+        u.search = "";
+        // Prefer clean path without trailing index.html
+        if (u.pathname.endsWith("/index.html")) {
+          u.pathname = u.pathname.slice(0, -"index.html".length) || "/";
+        }
+        return u.toString();
+      } catch (_) {
+        return window.location.href.split("#")[0].split("?")[0];
+      }
+    }
+
+    function buildShareText(includeUrl) {
+      const r = state.finalResult;
+      if (!r) return "";
+      let text = `I played Where Do You Draw The Line? I got ${r.name}. Apparently I’m stricter than ${r.avgStricter}% of people.`;
+      if (includeUrl) {
+        text += `\n\nDraw your line 👇\n${getGameUrl()}`;
+      }
+      return text;
+    }
+
+    /* ========== UTILITIES ========== */
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pickFromPool(pool, n) {
+      return shuffle(pool).slice(0, n);
+    }
+
+    /**
+     * Balanced round selection by difficulty bands:
+     * Easy 1–2 → 2, Medium 3 → 2, Uncomfortable 4 → 2,
+     * Hard 5 → 2, Nuclear 6–7 → 2
+     * Then sort easiest → hardest for session flow.
+     */
+    function selectSessionDilemmas() {
+      const bands = [
+        { min: 1, max: 2, count: 2 },
+        { min: 3, max: 3, count: 2 },
+        { min: 4, max: 4, count: 2 },
+        { min: 5, max: 5, count: 2 },
+        { min: 6, max: 7, count: 2 }
+      ];
+
+      let picked = [];
+      for (const band of bands) {
+        const pool = dilemmas.filter(
+          (d) => d.difficulty >= band.min && d.difficulty <= band.max
+        );
+        picked = picked.concat(pickFromPool(pool, band.count));
+      }
+
+      // Sort by difficulty ascending (easier → harder); shuffle within same difficulty
+      picked.sort((a, b) => {
+        if (a.difficulty !== b.difficulty) return a.difficulty - b.difficulty;
+        return Math.random() - 0.5;
+      });
+
+      return picked;
+    }
+
+    function showScreen(name) {
+      Object.values(screens).forEach((s) => s.classList.remove("active"));
+      screens[name].classList.add("active");
+      window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    }
+
+    function getPersonality(total) {
+      return (
+        PERSONALITIES.find((p) => total >= p.min && total <= p.max) ||
+        PERSONALITIES[2]
+      );
+    }
+
+    /** Stricter than X% of players for this answer choice */
+    function stricterThanPercent(dilemma, answerIndex) {
+      if (answerIndex <= 0) return 0;
+      // crowdPercentages[i] = cumulative % at or below answer i
+      // stricter than = % who chose a milder answer = crowdPercentages[answerIndex - 1]
+      return dilemma.crowdPercentages[answerIndex - 1];
+    }
+
+    /* ========== RENDER ========== */
+    function renderRound() {
+      const d = state.session[state.index];
+      const round = state.index + 1;
+
+      state.answered = false;
+      els.roundNum.textContent = String(round);
+      els.categoryPill.textContent = d.category;
+      els.progressFill.style.width = `${((round - 1) / 10) * 100}%`;
+      els.dilemmaText.textContent = d.text;
+
+      // Card animation
+      els.dilemmaCard.classList.remove("swap");
+      void els.dilemmaCard.offsetWidth;
+      els.dilemmaCard.classList.add("swap");
+
+      // Hide result panel
+      els.resultPanel.classList.remove("visible");
+      els.nextBtn.textContent = round === 10 ? "See my result" : "Next";
+
+      // Build answer buttons
+      els.answers.innerHTML = "";
+      ANSWER_LABELS.forEach((label, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "answer-btn";
+        btn.dataset.index = String(i);
+        btn.innerHTML = `
+          <span class="answer-num">${i + 1}</span>
+          <span class="answer-label">${label}</span>
+        `;
+        btn.addEventListener("click", () => onAnswer(i));
+        els.answers.appendChild(btn);
+      });
+    }
+
+    function onAnswer(answerIndex) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const d = state.session[state.index];
+      const points = answerIndex + 1; // 1–5
+      const stricter = stricterThanPercent(d, answerIndex);
+
+      state.scores.push(points);
+      state.stricterPercents.push(stricter);
+
+      // Lock UI
+      const buttons = els.answers.querySelectorAll(".answer-btn");
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === answerIndex) {
+          btn.classList.add("selected");
+        } else {
+          btn.classList.add("dimmed");
+        }
+      });
+
+      // Progress bar advances after answer
+      els.progressFill.style.width = `${(state.index + 1) / 10 * 100}%`;
+
+      // Result panel
+      els.resultStat.innerHTML = `You are stricter than <span class="pct">${stricter}%</span> of players`;
+      els.resultReaction.textContent = d.reactionText[answerIndex];
+      els.resultPanel.classList.add("visible");
+
+      // Scroll result into view on small screens
+      requestAnimationFrame(() => {
+        els.resultPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
+
+    function nextRound() {
+      if (state.index < state.session.length - 1) {
+        state.index += 1;
+        renderRound();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        showEnd();
+      }
+    }
+
+    function showEnd() {
+      const total = state.scores.reduce((a, b) => a + b, 0);
+      const avgStricter = Math.round(
+        state.stricterPercents.reduce((a, b) => a + b, 0) / state.stricterPercents.length
+      );
+      const personality = getPersonality(total);
+
+      els.endBadge.textContent = personality.emoji;
+      els.endBadge.className = "end-badge " + personality.className;
+      els.endTitle.textContent = personality.name;
+      els.endScore.textContent = String(total);
+      els.endDesc.textContent = personality.description;
+      els.endPct.textContent = String(avgStricter);
+
+      // Stash for share
+      state.finalResult = {
+        name: personality.name,
+        total,
+        avgStricter
+      };
+
+      showScreen("end");
+    }
+
+    function startGame() {
+      state.session = selectSessionDilemmas();
+      state.index = 0;
+      state.scores = [];
+      state.stricterPercents = [];
+      state.answered = false;
+      state.finalResult = null;
+      showScreen("game");
+      renderRound();
+    }
+
+    /**
+     * Post result to X — uses intent URL so it works in:
+     * - X in-app browser
+     * - Safari / Chrome
+     * - Desktop
+     * Opens the compose sheet with prefilled text + game link.
+     */
+    function shareToX() {
+      const r = state.finalResult;
+      if (!r) return;
+
+      const text = buildShareText(true);
+      const intent = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
+
+      // Prefer same-window navigation inside X WebView (more reliable than window.open)
+      const isXWebView = /Twitter|X\/|X-Android|X-iOS/i.test(navigator.userAgent) ||
+        /twitter\.com|x\.com/i.test(document.referrer);
+
+      if (isXWebView) {
+        window.location.href = intent;
+      } else {
+        const w = window.open(intent, "_blank", "noopener,noreferrer");
+        if (!w) {
+          // Popup blocked — fall back to same tab
+          window.location.href = intent;
+        }
+      }
+    }
+
+    async function copyShareText() {
+      const text = buildShareText(true);
+      if (!text) return;
+
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        }
+      } catch (_) {
+        /* fall through */
+      }
+
+      if (!copied) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          copied = true;
+        } catch (_) {
+          /* ignore */
+        }
+        document.body.removeChild(ta);
+      }
+
+      if (copied) {
+        els.shareToast.textContent = "Copied!";
+        els.shareToast.classList.add("show");
+        const prev = els.shareBtn.textContent;
+        els.shareBtn.textContent = "Copied!";
+        setTimeout(() => {
+          els.shareToast.classList.remove("show");
+          els.shareBtn.textContent = prev;
+        }, 2000);
+      } else {
+        window.prompt("Copy your result:", text);
+      }
+    }
+
+    /* ========== EVENTS ========== */
+    els.startBtn.addEventListener("click", startGame);
+    els.nextBtn.addEventListener("click", nextRound);
+    els.shareXBtn.addEventListener("click", shareToX);
+    els.shareBtn.addEventListener("click", copyShareText);
+    els.replayBtn.addEventListener("click", startGame);
+
+    // Mark body for X in-app WebView polish (safe no-op elsewhere)
+    if (/Twitter|X\/|X-Android|X-iOS/i.test(navigator.userAgent)) {
+      document.documentElement.classList.add("x-in-app");
+    }
+  </script>
+</body>
+</html>
